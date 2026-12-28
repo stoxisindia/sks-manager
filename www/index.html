@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>SKS MANAGER</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#748096;--line:#e7ebf2;--navy:#101827;--green:#15966a;--green2:#e8f7f0;--blue:#3569df;--orange:#f2a23a;--red:#d94b58;--shadow:0 10px 30px #1720330b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.top{background:var(--navy);color:#fff;padding:22px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:#1caa7a;display:grid;place-items:center;font-weight:900;font-size:16px}.brand h1{font-size:19px;margin:0;letter-spacing:.2px}.brand p{margin:3px 0 0;color:#aab5c6;font-size:12px}.topright{font-size:12px;color:#c4ccda}.wrap{max-width:1180px;margin:26px auto;padding:0 20px}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;gap:15px}.welcome h2{font-size:25px;margin:0 0 5px}.welcome p{color:var(--muted);margin:0;font-size:14px}.datepill{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:12px;color:#59657a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:7px}.stat small{color:var(--muted);font-size:11px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{padding:20px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;box-shadow:var(--shadow);transition:.15s;min-height:170px}.tile:hover{transform:translateY(-2px);border-color:#b9c8e8}.tileicon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;margin-bottom:17px}.tile h3{margin:0 0 6px;font-size:17px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.purchase .tileicon{background:#e9f0ff}.cash .tileicon{background:#e8f7f0}.sales .tileicon{background:#fff3e2}
+.section{display:none}.section.active{display:block}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}.sectionhead h2{margin:0;font-size:22px}.sub{font-size:13px;color:var(--muted);margin-top:5px}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--navy);color:#fff;font-weight:650;font-size:13px}.btn.green{background:var(--green)}.btn.light{background:#edf1f7;color:#28344a}.btn.danger{background:#fff0f1;color:var(--red)}.back{border:0;background:transparent;color:var(--muted);padding:5px 0;margin-bottom:12px;font-size:13px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.search{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:14px;outline:none}.sellergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.seller{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left}.seller:hover{border-color:#9bb4ed}.seller b{display:block;font-size:14px}.seller span{display:block;color:var(--muted);font-size:12px;margin-top:5px}.seller .count{float:right;color:var(--green);font-weight:700}
+.entries{display:grid;gap:10px}.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px}.entry b{font-size:14px}.entry small{display:block;color:var(--muted);margin-top:5px}.filetag{font-size:11px;color:#3b65c6;background:#edf3ff;padding:6px 9px;border-radius:20px;white-space:nowrap}.empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:13px}.fab{position:fixed;right:28px;bottom:26px;width:58px;height:58px;border:0;border-radius:50%;background:var(--green);color:#fff;font-size:30px;box-shadow:0 9px 24px #15966a55;z-index:5}.ledger{width:100%;border-collapse:collapse;font-size:13px}.ledger th,.ledger td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line)}.ledger th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase}.credit{color:var(--green);font-weight:700}.debit{color:var(--red);font-weight:700}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;font-size:12px;color:#5e6a7f;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;outline:none}.field textarea{min-height:75px;resize:vertical}.field.full{grid-column:1/-1}.modalback{display:none;position:fixed;inset:0;background:#10182788;z-index:10;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h3{margin:0}.x{border:0;background:#eef1f6;border-radius:8px;padding:6px 10px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px}.sale-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}.sale-summary div{background:#f5f7fb;border-radius:12px;padding:13px}.sale-summary span{display:block;color:var(--muted);font-size:11px}.sale-summary b{display:block;font-size:18px;margin-top:5px}.filelist{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.stats,.tiles{grid-template-columns:1fr}.stat{padding:14px}.tile{min-height:130px}.sellergrid{grid-template-columns:1fr 1fr}.wrap{margin:20px auto}.top{padding:16px 20px}.topright{display:none}.welcome{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sale-summary{grid-template-columns:1fr 1fr 1fr}.fab{right:18px;bottom:18px}}
+@media(max-width:430px){.sellergrid{grid-template-columns:1fr}.sale-summary b{font-size:15px}.ledger{font-size:11px}.ledger th,.ledger td{padding:10px 5px}}
+
+/* SKS MANAGER — Khatabook-inspired visual refresh */
+:root{--bg:#f5f7f6;--panel:#fff;--ink:#202b28;--muted:#7b8782;--line:#e8eeeb;--green:#159b68;--green2:#e8f6ef;--navy:#126b4b;--shadow:0 3px 14px rgba(24,72,52,.055)}
+body{background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial}
+.top{background:#fff;color:var(--ink);padding:15px max(18px,calc((100% - 1080px)/2));border-bottom:1px solid var(--line);box-shadow:0 2px 8px #163b2908}
+.logo{background:#e5f5ed;color:#138354;border-radius:12px;font-size:15px}
+.brand h1{font-size:18px;font-weight:800;letter-spacing:.15px}.brand p{color:#87938e}.topright{color:#7b8782}
+.wrap{max-width:1080px;margin:24px auto 100px;padding:0 18px}
+.welcome{align-items:center;margin-bottom:17px}.welcome h2{font-size:23px;letter-spacing:-.5px}.welcome p{font-size:13px}.datepill{background:#fff;border:1px solid var(--line);border-radius:9px;color:#68756f}
+.stats{gap:11px;margin-bottom:17px}.stat,.card{border:1px solid var(--line);border-radius:13px;box-shadow:none}.stat{padding:15px}.stat strong{font-size:22px;color:#24332c}.stat .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.35px}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{min-height:150px;padding:17px;border:1px solid var(--line);border-radius:14px;box-shadow:none;background:#fff}.tile:hover{transform:translateY(-1px);border-color:#a9d8c0;box-shadow:0 5px 15px #174d3310}.tileicon{width:40px;height:40px;border-radius:12px;margin-bottom:13px;background:#e8f6ef!important;color:#138354}.tile h3{font-size:15px;margin-bottom:5px}.tile p{font-size:12px;line-height:1.45}
+.sectionhead{margin:5px 0 15px}.sectionhead h2{font-size:21px;letter-spacing:-.3px}.sub{font-size:12px}.btn{border-radius:9px;background:#168b5c;padding:10px 14px;font-size:12px}.btn.green{background:#168b5c}.btn.light{background:#eef4f0;color:#3e5148}.btn.danger{background:#fff0f0}.back{color:#168b5c;font-weight:650}.panel{border:1px solid var(--line);border-radius:13px;box-shadow:none;padding:15px}.search{border-radius:9px;background:#fff;border-color:#e1e9e4}.sellergrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.seller{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.seller:hover{border-color:#9bd2b4;background:#fbfefc}.seller b{font-size:13px}.seller span{font-size:11px}.seller .count{color:#138354;background:#e8f6ef;padding:4px 7px;border-radius:20px;margin-top:0}
+.entry{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px}.entry:last-child{border-bottom:0}.entry b{font-size:13px}.filetag{background:#e8f6ef;color:#168354}.empty{padding:30px 12px}.fab{background:#d9272e;left:50%;right:auto;transform:translateX(-50%);bottom:82px;width:58px;height:58px;box-shadow:0 5px 16px #d9272e45}
+.ledger{font-size:12px}.ledger th{background:#f7faf8;font-size:10px}.ledger th,.ledger td{padding:12px 9px}.credit{color:#138354}.debit{color:#d34b53}
+.field label{font-weight:650;color:#53645b}.field input,.field select,.field textarea{border-radius:9px;border-color:#dfe8e2}.modal{border-radius:16px}.modalhead h3{font-size:18px}
+.bottomnav{position:fixed;z-index:8;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:7px max(8px,calc((100% - 650px)/2)) calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #173d2b0a}
+.navitem{border:0;background:transparent;color:#89958f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;font-size:10px;font-weight:650}
+.navitem .navicon{font-size:19px;line-height:1.1}.navitem.active{color:#138354}
+.navitem.active .navicon{background:#e8f6ef;border-radius:9px;padding:4px 12px}
+@media(min-width:900px){.bottomnav{max-width:650px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:15px 15px 0 0}}
+@media(max-width:760px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:1fr}.tile{min-height:unset;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center;padding:14px}.tileicon{grid-row:1/3;margin:0}.tile h3{align-self:end}.tile p{align-self:start}.top{padding:13px 17px}.topright{display:none}.wrap{margin:18px auto 100px}.welcome{flex-direction:row;align-items:center}.welcome h2{font-size:20px}.datepill{font-size:10px;padding:7px 9px}.stat{padding:11px 9px}.stat strong{font-size:16px}.stat .label{font-size:9px}.stat small{font-size:9px}.sellergrid{grid-template-columns:1fr 1fr}.fab{bottom:82px;right:20px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:430px){.sellergrid{grid-template-columns:1fr}.sale-summary{grid-template-columns:1fr 1fr 1fr}.ledger{min-width:520px}.welcome{gap:8px}.datepill{max-width:125px;text-align:center}}
+
+
+.actiondock{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:78px;display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:calc(100vw - 28px)}
+.actionbtn{border:0;border-radius:30px;min-width:132px;padding:13px 22px;color:#fff;font-size:14px;font-weight:800;letter-spacing:.15px;box-shadow:0 5px 15px #17203320;display:flex;align-items:center;justify-content:center;gap:8px}
+.actionbtn .plus{font-size:21px;line-height:14px}
+.action-in{background:#159b68;box-shadow:0 5px 15px #159b6840}
+.action-out{background:#e53935;box-shadow:0 5px 15px #e5393540}
+.action-sale{background:linear-gradient(105deg,#159b68 0 50%,#e53935 50% 100%);min-width:158px}
+@media(max-width:760px){.actiondock{bottom:78px}.actionbtn{min-width:124px;padding:12px 17px}.action-sale{min-width:150px}}
+
+
+/* SKS MANAGER — red-first Khatabook-inspired theme */
+:root{--bg:#f7f7f8;--panel:#fff;--ink:#252525;--muted:#777b80;--line:#ececef;--green:#d9272e;--green2:#fff0f0;--navy:#b51f27;--red:#d9272e;--shadow:0 3px 14px rgba(80,20,20,.055)}
+body{background:#f7f7f8;color:#262626}
+.top{background:#fff;color:#242424;border-bottom:1px solid #eee;padding-top:13px;padding-bottom:13px;box-shadow:0 2px 10px #00000008}
+.logo{background:#d9272e;color:#fff;border-radius:12px}
+.brand h1{color:#222;font-size:19px;font-weight:850;letter-spacing:.35px}
+.brand p{color:#888}
+.topright{color:#777}
+.welcome h2{color:#262626}
+.datepill{background:#fff;border:1px solid #eee;color:#666}
+.stat,.card,.tile,.panel,.seller{border-color:#ededf0;background:#fff}
+.stat strong{color:#252525}
+.tileicon{background:#fff0f0!important;color:#d9272e}
+.tile:hover,.seller:hover{border-color:#efb4b7;background:#fffafa}
+.btn,.btn.green{background:#d9272e;color:#fff}
+.btn.light{background:#f5f5f6;color:#4b4b4b}
+.back{color:#d9272e}
+.search{border-color:#e8e8eb}
+.seller .count,.filetag{background:#fff0f0;color:#c9232b}
+.entry{border-bottom-color:#eee}
+.fab{background:#d9272e;left:50%;right:auto;transform:translateX(-50%);bottom:82px;width:58px;height:58px;box-shadow:0 5px 16px #d9272e45}
+.bottomnav{border-top:1px solid #eee}
+.navitem.active{color:#d9272e}
+.navitem.active .navicon{background:#fff0f0}
+.action-in{background:#159b68;box-shadow:0 5px 15px #159b6840}
+.action-out{background:#d9272e;box-shadow:0 5px 15px #d9272e40}
+.action-sale{background:linear-gradient(105deg,#159b68 0 50%,#d9272e 50% 100%)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #f4c3c5;border-color:#d9272e}
+.filetag{color:#c9232b}
+.modal{border:1px solid #eee}
+@media(max-width:760px){.fab{left:50%;right:auto;transform:translateX(-50%);bottom:82px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">SKS</div><div><h1>SKS MANAGER</h1><p>Simple hisaab · Bills · Sales</p></div></div><div class="topright">SUSHIL KIRANA STORE · LOCAL DEMO</div></header>
+<main class="wrap">
+<div id="home">
+ <div class="welcome"><div><h2>Namaste! Your store hisaab</h2><p>All your important records, in one place.</p></div><div class="datepill" id="todayLabel"></div></div>
+ <div class="stats">
+  <div class="stat"><span class="label">Today's sales</span><strong id="todaySales">₹0.00</strong><small>Cash + UPI</small></div>
+  <div class="stat"><span class="label">Purchase bills saved</span><strong id="billCount">0</strong><small>Across all seller accounts</small></div>
+  <div class="stat"><span class="label">Cashbook balance</span><strong id="balance">₹0.00</strong><small>Credits minus debits</small></div>
+ </div>
+ <div class="tiles">
+  <button class="tile purchase" onclick="show('purchases')"><div class="tileicon">🧾</div><h3>Save supplier bills and find them anytime.</p></button>
+  <button class="tile cash" onclick="show('cashbook')"><div class="tileicon">📒</div><h3>Cashbook</h3><p>Track daily jama, kharcha and running balance.</p></button>
+  <button class="tile sales" onclick="show('sales')"><div class="tileicon">📊</div><h3>Sale Record</h3><p>Record daily cash and UPI collections in seconds.</p></button>
+ </div>
+</div>
+<section id="purchases" class="section">
+ <button class="back" onclick="show('home')">← Back to dashboard</button>
+ <div class="sectionhead"><div><h2>Purchase Bills</h2><div class="sub">Choose a seller to view that seller's bill history.</div></div><button class="btn" onclick="openSellerModal()">+ Add seller</button></div>
+ <input class="search" id="sellerSearch" placeholder="Search seller name..." oninput="renderSellers()">
+ <div class="sellergrid" id="sellerGrid"></div>
+</section>
+<section id="sellerDetail" class="section">
+ <button class="back" onclick="show('purchases')">← All sellers</button>
+ <div class="sectionhead"><div><h2 id="sellerTitle">Seller</h2><div class="sub">Purchase invoices and documents</div></div></div>
+ <div class="panel"><div class="entries" id="billEntries"></div></div>
+ <button class="fab" onclick="openBillModal()" aria-label="Add purchase bill">+</button>
+</section>
+<section id="cashbook" class="section">
+ <button class="back" onclick="show('home')">← Back to dashboard</button>
+ <div class="sectionhead"><div><h2>Cashbook</h2><div class="sub">Track cash received and cash paid, with a running balance.</div></div></div>
+ <div class="stats">
+  <div class="stat"><span class="label">Total credit</span><strong id="totalCredit">₹0</strong></div>
+  <div class="stat"><span class="label">Total debit</span><strong id="totalDebit">₹0</strong></div>
+  <div class="stat"><span class="label">Net balance</span><strong id="ledgerBalance">₹0</strong></div>
+ </div>
+ <div class="panel" style="overflow:auto"><table class="ledger"><thead><tr><th>Date</th><th>Particulars</th><th>Credit</th><th>Debit</th><th>Balance</th></tr></thead><tbody id="ledgerRows"></tbody></table><div class="empty" id="ledgerEmpty" style="display:none">No cashbook entries yet.</div></div>
+ <div class="actiondock"><button class="actionbtn action-in" onclick="openCashModal('credit')"><span class="plus">+</span> IN</button><button class="actionbtn action-out" onclick="openCashModal('debit')"><span class="plus">−</span> OUT</button></div>
+</section>
+<section id="sales" class="section">
+ <button class="back" onclick="show('home')">← Back to dashboard</button>
+ <div class="sectionhead"><div><h2>Sale Record</h2><div class="sub">Record daily cash and UPI collections.</div></div></div>
+ <div class="panel" style="overflow:auto"><table class="ledger"><thead><tr><th>Date</th><th>Cash</th><th>UPI</th><th>Total sale</th><th>Status</th></tr></thead><tbody id="saleRows"></tbody></table><div class="empty" id="saleEmpty" style="display:none">No daily sales recorded yet. Tap +SALE to begin.</div></div>
+ <div class="actiondock"><button class="actionbtn action-sale" onclick="openSaleModal()"><span class="plus">+</span> SALE</button></div>
+</section>
+</main>
+
+<nav class="bottomnav" aria-label="Main navigation">
+ <button class="navitem active" data-page="home" onclick="show('home')"><span class="navicon">⌂</span><span>Home</span></button>
+ <button class="navitem" data-page="purchases" onclick="show('purchases')"><span class="navicon">▤</span><span>Purchase Bills</span></button>
+ <button class="navitem" data-page="cashbook" onclick="show('cashbook')"><span class="navicon">▥</span><span>Cashbook</span></button>
+ <button class="navitem" data-page="sales" onclick="show('sales')"><span class="navicon">▧</span><span>Sale Record</span></button>
+</nav>
+
+</div>
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Add</h3><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modalactions" id="modalActions"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const prettyDate=s=>{if(!s)return '';const d=new Date(s+'T12:00:00');return `${String(d.getDate()).padStart(2,'0')}/${d.toLocaleString('en-IN',{month:'short'})}/${d.getFullYear()}`};
+const load=(k,def)=>{try{return JSON.parse(localStorage.getItem('sks_'+k))??def}catch{return def}};
+const save=(k,v)=>localStorage.setItem('sks_'+k,JSON.stringify(v));
+let sellers=load('sellers',['Amul Distributor','Mother Dairy','Local Mandi','Garg Oil Mill']);
+let bills=load('bills',[]),sales=load('sales',[]),cash=load('cash',[]),activeSeller='';
+function show(id){document.querySelectorAll('main > section').forEach(s=>s.classList.remove('active'));$('home').style.display=id==='home'?'block':'none';if(id!=='home')$(id).classList.add('active');document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.page===id || (id==='sellerDetail'&&n.dataset.page==='purchases')));if(id==='purchases')renderSellers();if(id==='cashbook')renderCash();if(id==='sales')renderSales();refreshHome();window.scrollTo(0,0)}
+function refreshHome(){$('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});const todays=sales.filter(s=>s.date===todayISO()).reduce((a,s)=>a+s.cash+s.upi,0);$('todaySales').textContent=money(todays);$('billCount').textContent=bills.length;const c=cash.reduce((a,e)=>a+e.credit-e.debit,0);$('balance').textContent=money(c)}
+function renderSellers(){const q=$('sellerSearch').value.toLowerCase();$('sellerGrid').innerHTML=sellers.filter(s=>s.toLowerCase().includes(q)).map(s=>`<button class="seller" onclick="openSeller('${esc(s)}')"><span class="count">${bills.filter(b=>b.seller===s).length} bills</span><b>${esc(s)}</b><span>Open account →</span></button>`).join('')||'<div class="empty">No sellers found. Add a seller to get started.</div>'}
+function openSeller(s){activeSeller=s;$('sellerTitle').textContent=s;renderBills();show('sellerDetail')}
+function renderBills(){const list=bills.filter(b=>b.seller===activeSeller).sort((a,b)=>b.created.localeCompare(a.created));$('billEntries').innerHTML=list.map(b=>`<div class="entry"><div><b>${esc(b.title)}</b><small>${prettyDate(b.date)} · ${new Date(b.created).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}${b.note?' · '+esc(b.note):''}</small></div><div style="display:flex;align-items:center;gap:8px"><span class="filetag">${esc(b.files.map(f=>f.name).join(', ')||'No file')}</span><button class="btn light" onclick="viewBill('${b.id}')">View</button></div></div>`).join('')||'<div class="empty">No bills saved for this seller yet. Use the + button to add the first one.</div>'}
+function openSellerModal(){modal('Add seller',`<div class="field"><label>Seller / supplier name</label><input id="sellerName" placeholder="e.g. Sharma Traders"></div>`,()=>{const n=$('sellerName').value.trim();if(!n)return alert('Enter seller name');if(sellers.some(s=>s.toLowerCase()===n.toLowerCase()))return alert('Seller already exists');sellers.push(n);save('sellers',sellers);closeModal();renderSellers()})}
+function openBillModal(){modal('Add purchase bill',`<div class="formgrid"><div class="field full"><label>Bill title</label><input id="billTitle" placeholder="e.g. Mustard oil purchase — Invoice 104"></div><div class="field"><label>Purchase date</label><input id="billDate" type="date" value="${todayISO()}"></div><div class="field"><label>Seller</label><input value="${esc(activeSeller)}" disabled></div><div class="field full"><label>Upload invoice / image / PDF or take live photo</label><input id="billFiles" type="file" accept="image/*,.pdf" capture="environment" multiple><div class="hint">On a phone, the camera option may appear. You can also select existing photos or PDFs.</div><div id="fileNames" class="filelist"></div></div><div class="field full"><label>Notes (optional)</label><textarea id="billNote" placeholder="Invoice number, amount, payment note..."></textarea></div></div>`,saveBill);$('billFiles').addEventListener('change',()=>{$('fileNames').textContent=[...$('billFiles').files].map(f=>f.name).join(' · ')})}
+function saveBill(){const title=$('billTitle').value.trim(),files=[...$('billFiles').files];if(!title)return alert('Enter a bill title');if(!files.length)return alert('Choose at least one file or take a photo');const max=12*1024*1024;if(files.some(f=>f.size>max))return alert('A file is over 12 MB. Please choose a smaller file.');const bill={id:crypto.randomUUID(),seller:activeSeller,title,date:$('billDate').value||todayISO(),note:$('billNote').value.trim(),created:new Date().toISOString(),files:[]};let pending=files.length;files.forEach(f=>{const r=new FileReader();r.onload=()=>{bill.files.push({name:f.name,type:f.type,data:r.result});if(!--pending){bills.push(bill);save('bills',bills);closeModal();renderBills();refreshHome()}};r.readAsDataURL(f)})}
+function viewBill(id){const b=bills.find(x=>x.id===id);if(!b)return;let content=`<p><b>${esc(b.title)}</b><br><span class="hint">${esc(b.seller)} · ${prettyDate(b.date)}</span></p>`;b.files.forEach((f,i)=>{if(f.type.startsWith('image/'))content+=`<div style="margin:12px 0"><img src="${f.data}" alt="${esc(f.name)}" style="max-width:100%;max-height:380px;border-radius:10px"><div class="hint">${esc(f.name)}</div></div>`;else content+=`<p><a href="${f.data}" download="${esc(f.name)}">${esc(f.name)} — open / download</a></p>`});if(b.note)content+=`<p>${esc(b.note)}</p>`;modal('Purchase bill',content,()=>{if(confirm('Delete this bill and its saved files?')){bills=bills.filter(x=>x.id!==id);save('bills',bills);closeModal();renderBills();refreshHome()}} ,'Delete bill','danger')}
+function openSaleModal(){modal('Add daily sale',`<div class="formgrid"><div class="field full"><label>Sale date</label><input type="date" id="saleDate" value="${todayISO()}"></div><div class="field"><label>Cash collection (₹)</label><input type="number" min="0" step=".01" id="saleCash" placeholder="0.00"></div><div class="field"><label>UPI collection (₹)</label><input type="number" min="0" step=".01" id="saleUpi" placeholder="0.00"></div></div><p class="hint">Cash + UPI will be combined as the day's sale and posted to the cashbook as a single “Daily Sale” credit. Each date can be saved once; edit it by deleting the existing record first in this demo.</p>`,()=>{const date=$('saleDate').value||todayISO(),c=Number($('saleCash').value||0),u=Number($('saleUpi').value||0);if(c<0||u<0||c+u<=0)return alert('Enter a valid sale amount');if(sales.some(s=>s.date===date))return alert('A sale record already exists for this date.');const s={id:crypto.randomUUID(),date,cash:c,upi:u,total:c+u,created:new Date().toISOString()};sales.push(s);cash.push({id:'sale-'+s.id,date,particulars:'Daily Sale (Cash + UPI)',credit:s.total,debit:0,source:'sale'});save('sales',sales);save('cash',cash);closeModal();renderSales();refreshHome()})}
+function renderSales(){$('saleRows').innerHTML=[...sales].sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`<tr><td>${prettyDate(s.date)}</td><td>${money(s.cash)}</td><td>${money(s.upi)}</td><td><b>${money(s.total)}</b></td><td><span class="filetag">Posted to cashbook</span></td><td><button class="btn light" onclick="deleteSale('${s.id}')">Delete</button></td></tr>`).join('');$('saleEmpty').style.display=sales.length?'none':'block'}
+function deleteSale(id){if(!confirm('Delete this sale and its linked cashbook credit?'))return;sales=sales.filter(s=>s.id!==id);cash=cash.filter(c=>c.id!=='sale-'+id);save('sales',sales);save('cash',cash);renderSales();refreshHome()}
+function openCashModal(defaultType='credit'){modal(defaultType==='credit'?'Cash IN':'Cash OUT',`<div class="formgrid"><div class="field"><label>Date</label><input type="date" id="cashDate" value="${todayISO()}"></div><div class="field"><label>Entry type</label><select id="cashType"><option value="credit">Credit / Income</option><option value="debit">Debit / Expense</option></select></div><div class="field full"><label>Particulars</label><input id="cashPart" placeholder="e.g. Cash deposited, electricity bill"></div><div class="field full"><label>Amount (₹)</label><input type="number" min=".01" step=".01" id="cashAmount" placeholder="0.00"></div></div>`,()=>{const amount=Number($('cashAmount').value),type=$('cashType').value,part=$('cashPart').value.trim();if(amount<=0||!part)return alert('Enter particulars and a valid amount');cash.push({id:crypto.randomUUID(),date:$('cashDate').value||todayISO(),particulars:part,credit:type==='credit'?amount:0,debit:type==='debit'?amount:0,source:'manual'});save('cash',cash);closeModal();renderCash();refreshHome()});$('cashType').value=defaultType}
+function renderCash(){const list=[...cash].sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));let bal=0;let rows=list.map(e=>{bal+=e.credit-e.debit;return `<tr><td>${prettyDate(e.date)}</td><td>${esc(e.particulars)}</td><td class="credit">${e.credit?money(e.credit):'—'}</td><td class="debit">${e.debit?money(e.debit):'—'}</td><td><b>${money(bal)}</b></td></tr>`}).join('');$('ledgerRows').innerHTML=rows;$('ledgerEmpty').style.display=list.length?'none':'block';$('totalCredit').textContent=money(cash.reduce((a,e)=>a+e.credit,0));$('totalDebit').textContent=money(cash.reduce((a,e)=>a+e.debit,0));$('ledgerBalance').textContent=money(bal)}
+function modal(title,body,onSave,saveLabel='Save',saveClass='green'){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalActions').innerHTML=`<button class="btn light" onclick="closeModal()">Cancel</button><button class="btn ${saveClass}" id="modalSave">${saveLabel}</button>`;$('modalSave').onclick=onSave;$('modalBack').classList.add('show')}
+function closeModal(){$('modalBack').classList.remove('show')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+refreshHome();show('home');
+</script>
+</body></html>
